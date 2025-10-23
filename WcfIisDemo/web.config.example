@@ -10,7 +10,7 @@
 		<httpRuntime targetFramework="4.8" />
 	</system.web>
 
-	<system.serviceModel>
+		<system.serviceModel>
 		<serviceHostingEnvironment aspNetCompatibilityEnabled="true" multipleSiteBindingsEnabled="true" />
 		<services>
 			<service name="WcfIisDemo.EchoService" behaviorConfiguration="EchoBehavior">
@@ -27,12 +27,17 @@
 					<operationActivityBehavior />
 				</behavior>
 			</serviceBehaviors>
-			<endpointBehaviors />
+			<endpointBehaviors>
+				<behavior name="telemetry">
+					<telemetryExtension />
+				</behavior>
+			</endpointBehaviors>
 		</behaviors>
 
 		<extensions>
 			<behaviorExtensions>
 				<add name="operationActivityBehavior" type="WcfIisDemo.OperationActivityBehaviorExtension, WcfIisDemo" />
+				<add name="telemetryExtension" type="OpenTelemetry.Instrumentation.Wcf.TelemetryEndpointBehaviorExtensionElement, OpenTelemetry.Instrumentation.Wcf"   />
 			</behaviorExtensions>
 		</extensions>
 	</system.serviceModel>
